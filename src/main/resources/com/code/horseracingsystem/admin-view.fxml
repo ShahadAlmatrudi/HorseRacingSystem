@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.code.horseracingsystem.AdminController"
+            fitToWidth="true" fitToHeight="true" pannable="true">
+    <content>
+        <VBox spacing="14" fillWidth="true" prefWidth="1000">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+            <Accordion>
+                <panes>
+
+                    <TitledPane text="Add Race" expanded="true">
+                        <content>
+                            <VBox spacing="8">
+                                <TextField fx:id="raceIdField"    promptText="Race ID (e.g., race1)"/>
+                                <TextField fx:id="raceNameField"  promptText="Race Name (e.g., Kings Cup)"/>
+                                <TextField fx:id="trackNameField" promptText="Track Name (e.g., Riyadh)"/>
+                                <TextField fx:id="raceDateField"  promptText="Race Date (YYYY-MM-DD)"/>
+                                <TextField fx:id="raceTimeField"  promptText="Race Time (HH:MM or HH:MM:SS)"/>
+                                <Button   text="Insert Race" onAction="#insertRace"/>
+                                <Label    fx:id="statusAdmin"/>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                    <TitledPane text="Delete Owner (and related info)">
+                        <content>
+                            <VBox spacing="8">
+                                <TextField fx:id="ownerIdDeleteField" promptText="Owner ID (e.g., owner7)"/>
+                                <Button   text="Delete Owner" onAction="#deleteOwnerCascade"/>
+                                <Label    fx:id="statusAdminDelete"/>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                    <TitledPane text="Move Horse to Another Stable">
+                        <content>
+                            <VBox spacing="8">
+                                <TextField fx:id="horseIdMoveField"  promptText="Horse ID (e.g., horse3)"/>
+                                <TextField fx:id="newStableIdField"  promptText="New Stable ID (e.g., stable2)"/>
+                                <Button   text="Move Horse" onAction="#moveHorseToStable"/>
+                                <Label    fx:id="statusAdminMove"/>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                    <TitledPane text="Approve Trainer to Join a Stable">
+                        <content>
+                            <VBox spacing="8">
+                                <TextField fx:id="trainerIdApproveField" promptText="Trainer ID (e.g., trainer4)"/>
+                                <TextField fx:id="stableIdApproveField"  promptText="Stable ID (e.g., stable3)"/>
+                                <Button   text="Approve Trainer" onAction="#approveTrainerForStable"/>
+                                <Label    fx:id="statusAdminApprove"/>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                    <TitledPane text="View Old Horse Info">
+                        <content>
+                            <VBox spacing="8" alignment="CENTER">
+                                <Button text="Load Old Info" onAction="#loadOldInfo"/>
+                                <TableView fx:id="oldInfoTable" prefHeight="220">
+                                    <columns>
+                                        <TableColumn fx:id="colOldHorseId"       text="Horse ID"     prefWidth="100"/>
+                                        <TableColumn fx:id="colOldHorseName"     text="Name"         prefWidth="120"/>
+                                        <TableColumn fx:id="colOldAge"           text="Age"          prefWidth="60"/>
+                                        <TableColumn fx:id="colOldGender"        text="Gender"       prefWidth="70"/>
+                                        <TableColumn fx:id="colOldRegistration"  text="Registration" prefWidth="120"/>
+                                        <TableColumn fx:id="colOldStable"        text="Stable"       prefWidth="100"/>
+                                        <TableColumn fx:id="colDeletedAt"        text="Deleted At"   prefWidth="160"/>
+                                    </columns>
+                                </TableView>
+                                <Label fx:id="statusOldInfo"/>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                </panes>
+            </Accordion>
+        </VBox>
+    </content>
+</ScrollPane>

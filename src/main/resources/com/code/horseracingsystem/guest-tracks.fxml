@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.code.horseracingsystem.GuestController"
+            style="-fx-background-color:#f8fffb;">
+    <top>
+        <ToolBar style="-fx-background-color:#e9f6ef;">
+            <Button text="← Back" onAction="#backToGuestHome"
+                    style="-fx-background-color:#1a5d44; -fx-text-fill:white; -fx-background-radius:10;"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="Track Stats (races and participants)" style="-fx-font-size:18; -fx-font-weight:bold; -fx-text-fill:#124838;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusG4" style="-fx-text-fill:#124838;"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <VBox spacing="12" style="-fx-padding:16 18 18 18;">
+            <Button text="Load Track Stats" onAction="#onLoadTrackStats"
+                    style="-fx-background-color:#1a5d44; -fx-text-fill:white; -fx-background-radius:8; -fx-padding:8 16 8 16;"/>
+            <TableView fx:id="trackTable" prefHeight="540"
+                       style="-fx-background-radius:12; -fx-background-color:white; -fx-border-color:#dbece4; -fx-border-radius:12;">
+                <columns>
+                    <TableColumn fx:id="colTS_Track"        text="Track"              prefWidth="220"/>
+                    <TableColumn fx:id="colTS_Races"        text="Races Held"         prefWidth="140"/>
+                    <TableColumn fx:id="colTS_PartTotal"    text="Total Participants" prefWidth="180"/>
+                    <TableColumn fx:id="colTS_PartDistinct" text="Distinct Horses"    prefWidth="180"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

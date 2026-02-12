@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.code.horseracingsystem.GuestController"
+            style="-fx-background-color:#f8fffb;">
+    <top>
+        <ToolBar style="-fx-background-color:#e9f6ef;">
+            <Button text="← Back" onAction="#backToGuestHome"
+                    style="-fx-background-color:#1a5d44; -fx-text-fill:white; -fx-background-radius:10;"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="Trainer Total Winnings" style="-fx-font-size:18; -fx-font-weight:bold; -fx-text-fill:#124838;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusG3" style="-fx-text-fill:#124838;"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <VBox spacing="12" style="-fx-padding:16 18 18 18;">
+            <Button text="Load Trainer Winnings" onAction="#onLoadTrainerWinnings"
+                    style="-fx-background-color:#1a5d44; -fx-text-fill:white; -fx-background-radius:8; -fx-padding:8 16 8 16;"/>
+            <TableView fx:id="winningsTable" prefHeight="540"
+                       style="-fx-background-radius:12; -fx-background-color:white; -fx-border-color:#dbece4; -fx-border-radius:12;">
+                <columns>
+                    <TableColumn fx:id="colTW_TrainerId" text="Trainer ID"     prefWidth="140"/>
+                    <TableColumn fx:id="colTW_First"     text="First Name"     prefWidth="160"/>
+                    <TableColumn fx:id="colTW_Last"      text="Last Name"      prefWidth="160"/>
+                    <TableColumn fx:id="colTW_Total"     text="Total Winnings" prefWidth="180"/>
+                    <TableColumn fx:id="colTW_Wins"      text="Wins"           prefWidth="100"/>
+                    <TableColumn fx:id="colTW_Starts"    text="Starts"         prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>

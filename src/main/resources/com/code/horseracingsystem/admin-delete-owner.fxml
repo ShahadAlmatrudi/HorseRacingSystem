@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.code.horseracingsystem.AdminController"
+            style="-fx-background-color:#f3fff8;">
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding:16;">
+            <Button text="⬅ Back" onAction="#backToAdminHome"
+                    style="-fx-background-color:#0b5f3b; -fx-text-fill:white; -fx-background-radius:999; -fx-padding:6 14;"/>
+            <Label text="Delete Owner (and related info)" style="-fx-font-size:20; -fx-font-weight:bold;"/>
+        </HBox>
+    </top>
+    <center>
+        <GridPane hgap="10" vgap="10" style="-fx-padding:16 24;">
+            <Label text="Owner ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="ownerIdDeleteField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+            <Button text="Delete" onAction="#deleteOwnerCascade"
+                    GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.halignment="RIGHT"/>
+        </GridPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" style="-fx-padding:0 24 16 24;">
+            <Label fx:id="statusAdminDelete"/>
+        </HBox>
+    </bottom>
+</BorderPane>

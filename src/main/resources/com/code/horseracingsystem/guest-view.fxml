@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.code.horseracingsystem.GuestController"
+            fitToWidth="true">
+    <content>
+        <VBox spacing="14">
+            <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+            <Accordion>
+                <panes>
+
+                    <!-- G1 -->
+                    <TitledPane text="(G1) Horses &amp; Trainers by Owner Last Name" expanded="true">
+                        <content>
+                            <VBox spacing="10">
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Owner last name:"/>
+                                    <TextField fx:id="ownerLastField" promptText="e.g., Ahmed" prefWidth="220"/>
+                                    <Button text="Search" onAction="#onBrowseByOwner"/>
+                                </HBox>
+                                <TableView fx:id="ownerHorseTable" prefHeight="240">
+                                    <columns>
+                                        <TableColumn fx:id="colOH_HorseId"   text="Horse ID"     prefWidth="120"/>
+                                        <TableColumn fx:id="colOH_HorseName" text="Horse Name"   prefWidth="200"/>
+                                        <TableColumn fx:id="colOH_Age"       text="Age"          prefWidth="80"/>
+                                        <TableColumn fx:id="colOH_Trainer"   text="Trainer Name" prefWidth="220"/>
+                                    </columns>
+                                </TableView>
+                                <Label fx:id="statusG1"/>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                    <!-- G2 -->
+                    <TitledPane text="(G2) Trainers with Winning Horses &amp; Races">
+                        <content>
+                            <VBox spacing="10">
+                                <Button text="Load Winners" onAction="#onLoadWinners"/>
+                                <TableView fx:id="winnersTable" prefHeight="280">
+                                    <columns>
+                                        <TableColumn fx:id="colW_TrainerId"    text="Trainer ID"    prefWidth="110"/>
+                                        <TableColumn fx:id="colW_TrainerFirst" text="Trainer First" prefWidth="130"/>
+                                        <TableColumn fx:id="colW_TrainerLast"  text="Trainer Last"  prefWidth="130"/>
+                                        <TableColumn fx:id="colW_HorseId"      text="Horse ID"      prefWidth="110"/>
+                                        <TableColumn fx:id="colW_HorseName"    text="Horse Name"    prefWidth="170"/>
+                                        <TableColumn fx:id="colW_RaceId"       text="Race ID"       prefWidth="110"/>
+                                        <TableColumn fx:id="colW_RaceName"     text="Race Name"     prefWidth="180"/>
+                                        <TableColumn fx:id="colW_TrackName"    text="Track"         prefWidth="120"/>
+                                        <TableColumn fx:id="colW_RaceDate"     text="Race Date"     prefWidth="120"/>
+                                        <TableColumn fx:id="colW_Prize"        text="Prize"         prefWidth="110"/>
+                                    </columns>
+                                </TableView>
+                                <Label fx:id="statusG2"/>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                    <!-- G3 -->
+                    <TitledPane text="(G3) Trainer Total Winnings">
+                        <content>
+                            <VBox spacing="10">
+                                <Button text="Load Trainer Winnings" onAction="#onLoadTrainerWinnings"/>
+                                <TableView fx:id="winningsTable" prefHeight="240">
+                                    <columns>
+                                        <TableColumn fx:id="colTW_TrainerId" text="Trainer ID"     prefWidth="120"/>
+                                        <TableColumn fx:id="colTW_First"     text="First Name"     prefWidth="140"/>
+                                        <TableColumn fx:id="colTW_Last"      text="Last Name"      prefWidth="140"/>
+                                        <TableColumn fx:id="colTW_Total"     text="Total Winnings" prefWidth="160"/>
+                                        <TableColumn fx:id="colTW_Wins"      text="Wins"           prefWidth="100"/>
+                                        <TableColumn fx:id="colTW_Starts"    text="Starts"         prefWidth="100"/>
+                                    </columns>
+                                </TableView>
+                                <Label fx:id="statusG3"/>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                    <!-- G4 -->
+                    <TitledPane text="(G4) Track Stats (races &amp; participants)">
+                        <content>
+                            <VBox spacing="10">
+                                <Button text="Load Track Stats" onAction="#onLoadTrackStats"/>
+                                <TableView fx:id="trackTable" prefHeight="240">
+                                    <columns>
+                                        <TableColumn fx:id="colTS_Track"        text="Track"              prefWidth="200"/>
+                                        <TableColumn fx:id="colTS_Races"        text="Races Held"         prefWidth="140"/>
+                                        <TableColumn fx:id="colTS_PartTotal"    text="Total Participants" prefWidth="180"/>
+                                        <TableColumn fx:id="colTS_PartDistinct" text="Distinct Horses"   prefWidth="180"/>
+                                    </columns>
+                                </TableView>
+                                <Label fx:id="statusG4"/>
+                            </VBox>
+                        </content>
+                    </TitledPane>
+
+                </panes>
+            </Accordion>
+        </VBox>
+    </content>
+</ScrollPane>

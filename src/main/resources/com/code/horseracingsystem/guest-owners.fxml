@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.code.horseracingsystem.GuestController"
+            style="-fx-background-color:#f8fffb;">
+    <top>
+        <ToolBar style="-fx-background-color:#e9f6ef;">
+            <Button text="← Back" onAction="#backToGuestHome"
+                    style="-fx-background-color:#1a5d44; -fx-text-fill:white; -fx-background-radius:10;"/>
+            <Separator orientation="VERTICAL"/>
+            <Label text="Horses and Trainers by Owner" style="-fx-font-size:18; -fx-font-weight:bold; -fx-text-fill:#124838;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusG1" style="-fx-text-fill:#124838;"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <VBox spacing="12" style="-fx-padding:16 18 18 18;">
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Label text="Owner last name:"/>
+                <TextField fx:id="ownerLastField" promptText="e.g., Ahmed" prefWidth="220"/>
+                <Button text="Search" onAction="#onBrowseByOwner"
+                        style="-fx-background-color:#1a5d44; -fx-text-fill:white; -fx-background-radius:8;"/>
+            </HBox>
+
+            <TableView fx:id="ownerHorseTable" prefHeight="520"
+                       style="-fx-background-radius:12; -fx-background-color:white; -fx-border-color:#dbece4; -fx-border-radius:12;">
+                <columns>
+                    <TableColumn fx:id="colOH_HorseId"   text="Horse ID"     prefWidth="140"/>
+                    <TableColumn fx:id="colOH_HorseName" text="Horse Name"   prefWidth="220"/>
+                    <TableColumn fx:id="colOH_Age"       text="Age"          prefWidth="100"/>
+                    <TableColumn fx:id="colOH_Trainer"   text="Trainer Name" prefWidth="260"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
