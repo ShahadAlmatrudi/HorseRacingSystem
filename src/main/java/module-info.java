@@ -1,8 +1,7 @@
 module com.code.horseracingsystem {
     requires javafx.controls;
-    requires javafx.fxml;
     requires java.sql;
+    requires java.desktop;
 
-    opens com.code.horseracingsystem to javafx.fxml, javafx.base;
     exports com.code.horseracingsystem;
 }
